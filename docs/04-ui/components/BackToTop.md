@@ -15,7 +15,7 @@ Do not add per-page copies. Do not use for in-section anchors — prefer normal 
 ## Behaviour
 
 - Client Component (`"use client"`).
-- Fixed to the bottom-right corner.
+- Fixed to the bottom-right corner, stacked **above** `WhatsAppFloat` (`bottom-20` / `md:bottom-24` vs WhatsApp at `bottom-5` / `md:bottom-8`).
 - Compact circular control (`h-11`) with a soft dark (`secondary`) fill and `/icons/top.png` (white artwork via `mix-blend-screen`).
 - Hidden until scroll passes most of a viewport (~85% of `window.innerHeight`), then fades in.
 - Click runs `window.scrollTo({ top: 0, behavior: "smooth" })`.

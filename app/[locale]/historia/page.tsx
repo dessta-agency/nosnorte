@@ -1,16 +1,37 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ImageGallery } from "@/components/features/History/ImageGallery";
 import { MissionCard } from "@/components/features/History/MissionCard";
 import { Timeline } from "@/components/features/History/Timeline";
 import { ValueCard } from "@/components/features/History/ValueCard";
+import { WorkMethodology } from "@/components/features/History/WorkMethodology";
 import { PageContainer } from "@/components/layout/PageContainer/PageContainer";
 import { PageHero } from "@/components/ui/PageHero/PageHero";
 import { Reveal } from "@/components/ui/Reveal/Reveal";
 import { resolveLocale, type LocalePageProps } from "@/types/i18n";
 
-const MILESTONE_KEYS = ["1989", "1995", "2004", "2009"] as const;
+const MILESTONE_KEYS = [
+  "1989",
+  "1995",
+  "2004",
+  "2009_angola",
+  "2009_pme",
+  "2014",
+  "2024",
+] as const;
+
+const METHODOLOGY_STEP_KEYS = [
+  "reception",
+  "needs",
+  "priorities",
+  "advice",
+  "site_visit",
+  "delivery",
+  "after_sales",
+] as const;
 const MISSION_IMAGE = "/images/others/mission.jpg";
+const PEOPLE_IMAGE = "/images/others/poeple.jpg";
 
 const PROJECT_IMAGES = [
   "/images/home/image1.jpg",
@@ -40,9 +61,15 @@ export default async function HistoriaPage({ params }: LocalePageProps) {
   const tCommon = await getTranslations({ locale, namespace: "common" });
 
   const milestones = MILESTONE_KEYS.map((key) => ({
+    id: key,
     year: t(`timeline.milestones.${key}.year`),
     title: t(`timeline.milestones.${key}.title`),
     description: t(`timeline.milestones.${key}.description`),
+  }));
+
+  const methodologySteps = METHODOLOGY_STEP_KEYS.map((key) => ({
+    id: key,
+    title: t(`methodology.steps.${key}`),
   }));
 
   return (
@@ -125,9 +152,38 @@ export default async function HistoriaPage({ params }: LocalePageProps) {
           </section>
         </Reveal>
 
+        <section className="py-12 md:py-16">
+          <WorkMethodology
+            eyebrow={t("methodology.eyebrow")}
+            title={t("methodology.title")}
+            description={t("methodology.description")}
+            steps={methodologySteps}
+          />
+        </section>
+
+        <Reveal>
+          <section className="pb-12 md:pb-16">
+            <figure className="relative aspect-[21/9] overflow-hidden rounded-2xl bg-gray-light md:aspect-[2.4/1]">
+              <Image
+                src={PEOPLE_IMAGE}
+                alt={t("gallery.people_alt")}
+                fill
+                className="object-cover"
+                sizes="100vw"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-5 pb-5 pt-12 md:px-8 md:pb-6">
+                <span className="font-sans text-sm font-medium text-white md:text-base">
+                  {t("gallery.people_caption")}
+                </span>
+              </figcaption>
+            </figure>
+          </section>
+        </Reveal>
+
         <Reveal>
           <section className="pb-12 md:pb-16">
             <ImageGallery
+              title={t("gallery.projects_title")}
               images={PROJECT_IMAGES.map((src, index) => ({
                 src,
                 alt: `${t("gallery.projects_caption")} ${index + 1}`,

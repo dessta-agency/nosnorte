@@ -1,4 +1,5 @@
 type Milestone = {
+  id: string;
   year: string;
   title: string;
   description: string;
@@ -11,6 +12,8 @@ type TimelineProps = {
 };
 
 export function Timeline({ title, description, milestones }: TimelineProps) {
+  const columnTemplate = `repeat(${milestones.length}, minmax(0, 1fr))`;
+
   return (
     <div>
       <header className="mx-auto mb-10 max-w-5xl text-center md:mb-14">
@@ -22,10 +25,10 @@ export function Timeline({ title, description, milestones }: TimelineProps) {
         </p>
       </header>
 
-      {/* Mobile: vertical timeline */}
+      {/* Mobile: vertical chronological list */}
       <ol className="relative mx-auto max-w-md space-y-8 border-l border-border md:hidden">
         {milestones.map((milestone) => (
-          <li key={milestone.year} className="relative pl-8">
+          <li key={milestone.id} className="relative pl-8">
             <span
               className="absolute top-1 left-0 flex h-7 w-7 -translate-x-1/2 items-center justify-center rounded-full bg-primary text-[10px] font-semibold text-white"
               aria-hidden="true"
@@ -43,31 +46,87 @@ export function Timeline({ title, description, milestones }: TimelineProps) {
         ))}
       </ol>
 
-      {/* Desktop: horizontal timeline */}
-      <ol className="relative mx-auto hidden max-w-6xl gap-6 px-10 md:grid md:grid-cols-4 lg:px-14">
+      {/* Desktop: single line, labels alternating above/below */}
+      <ol
+        className="relative mx-auto hidden max-w-6xl px-2 md:grid lg:px-6"
+        style={{
+          gridTemplateColumns: columnTemplate,
+          gridTemplateRows: "auto 1.5rem auto 1.5rem auto",
+        }}
+      >
         <li
-          className="pointer-events-none absolute top-7 right-0 left-0 h-px bg-border"
           aria-hidden="true"
+          className="pointer-events-none self-center bg-border"
+          style={{
+            gridRow: 3,
+            gridColumn: `1 / ${milestones.length + 1}`,
+            height: "1px",
+          }}
         />
-        {milestones.map((milestone) => (
-          <li
-            key={milestone.year}
-            className="relative flex flex-col items-center pt-1 text-center"
-          >
-            <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-primary shadow-sm">
-              <span className="font-display text-sm text-white">
-                {milestone.year}
-              </span>
-            </div>
-            <h3 className="font-sans text-base font-semibold text-foreground">
-              {milestone.title}
-            </h3>
-            <p className="mt-2 max-w-[16rem] font-sans text-sm leading-relaxed text-secondary">
-              {milestone.description}
-            </p>
-          </li>
-        ))}
+
+        {milestones.map((milestone, index) => {
+          const isAbove = index % 2 === 0;
+          const column = index + 1;
+
+          return (
+            <li key={milestone.id} className="contents">
+              {isAbove ? (
+                <div
+                  className="self-end px-1 pb-2 text-center"
+                  style={{ gridRow: 1, gridColumn: column }}
+                >
+                  <MilestoneCopy milestone={milestone} />
+                </div>
+              ) : null}
+
+              <div
+                className="flex justify-center"
+                style={{ gridRow: 2, gridColumn: column }}
+              >
+                {isAbove ? <span className="h-6 w-px bg-border" /> : null}
+              </div>
+
+              <div
+                className="flex justify-center"
+                style={{ gridRow: 3, gridColumn: column }}
+              >
+                <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-[0.65rem] font-semibold text-white shadow-sm ring-4 ring-background">
+                  {milestone.year}
+                </span>
+              </div>
+
+              <div
+                className="flex justify-center"
+                style={{ gridRow: 4, gridColumn: column }}
+              >
+                {!isAbove ? <span className="h-6 w-px bg-border" /> : null}
+              </div>
+
+              {!isAbove ? (
+                <div
+                  className="self-start px-1 pt-2 text-center"
+                  style={{ gridRow: 5, gridColumn: column }}
+                >
+                  <MilestoneCopy milestone={milestone} />
+                </div>
+              ) : null}
+            </li>
+          );
+        })}
       </ol>
     </div>
+  );
+}
+
+function MilestoneCopy({ milestone }: { milestone: Milestone }) {
+  return (
+    <>
+      <h3 className="font-sans text-sm font-semibold text-foreground md:text-base">
+        {milestone.title}
+      </h3>
+      <p className="mt-1 font-sans text-xs leading-relaxed text-secondary md:text-sm">
+        {milestone.description}
+      </p>
+    </>
   );
 }

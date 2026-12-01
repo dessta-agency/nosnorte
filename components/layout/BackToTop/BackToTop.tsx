@@ -38,7 +38,7 @@ export function BackToTop() {
       onClick={handleClick}
       aria-label={t("back_to_top")}
       tabIndex={visible ? 0 : -1}
-      className={`fixed right-5 bottom-5 z-40 flex h-11 w-11 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-white/10 bg-secondary/80 shadow-sm backdrop-blur-sm transition-[opacity,transform,box-shadow,background-color] duration-300 ease-out hover:bg-secondary hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:right-8 md:bottom-8 ${
+      className={`fixed right-5 bottom-20 z-40 flex h-11 w-11 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-white/10 bg-secondary/80 shadow-sm backdrop-blur-sm transition-[opacity,transform,box-shadow,background-color] duration-300 ease-out hover:bg-secondary hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:right-8 md:bottom-24 ${
         visible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-2 opacity-0"

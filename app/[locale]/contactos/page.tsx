@@ -35,6 +35,12 @@ export default async function ContactosPage({ params }: LocalePageProps) {
 
       <PageContainer>
         <section className="py-8 md:py-12">
+          <Reveal>
+            <p className="pb-10 font-sans text-lg leading-relaxed text-secondary md:pb-14 md:text-xl">
+              {t("visit_incentive.message")}
+            </p>
+          </Reveal>
+
           <div className="grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-2 lg:items-stretch">
             <Reveal className="min-h-0 lg:h-full">
               <ContactForm />

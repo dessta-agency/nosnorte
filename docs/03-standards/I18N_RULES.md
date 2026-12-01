@@ -57,7 +57,7 @@ return <span>{t("privacy_policy")}</span>;
 
 - Brand-critical identifiers when they must stay fixed (for example the company legal name in copyright may still include the Portuguese legal form).
 - Non-UI constants such as emails, phone numbers, map URLs, and asset paths.
-- Route slugs (`/produtos`, `/historia`, …).
+- Route slugs (`/oportunidades`, `/historia`, …).
 
 Contact values live in `constants/contacts.ts`. Contact **labels** and helper notes live in message files.
 

@@ -64,19 +64,17 @@ The application will be available at `http://localhost:3000`.
 When starting a new project from this starter, customize the following:
 
 - [x] **Design tokens** — Colors, Manrope (`font-sans`), and DM Serif Display (`font-display`) configured in `app/globals.css`
-- [ ] **Metadata** — Title set; still need `description`, `metadataBase`, `openGraph`, and `twitter` in `app/layout.tsx`
-- [ ] **Favicon** — Add project icon to `app/` (see below)
+- [x] **Metadata** — Title and description set in `app/[locale]/layout.tsx`; still TBD: `metadataBase`, `openGraph`, and `twitter`
+- [x] **Favicon** — `public/favicon-16x16.png` and `public/favicon-32x32.png` wired via locale layout `icons`
 - [x] **Project context** — Project name recorded in `docs/00-overview/PROJECT_CONTEXT.md`; remaining fields TBD
 
 ### Favicon
 
-No favicon is included in the starter. Add one per project using either:
+Project favicons are PNG files under `public/`, referenced from `app/[locale]/layout.tsx` `icons`. Alternatives if switching approach later:
 
 - `app/favicon.ico` — classic favicon
 - `app/icon.png` — app icon (Next.js generates the required sizes)
 - `app/apple-icon.png` — Apple touch icon (optional)
-
-Place the file directly in `app/`. Next.js serves it automatically.
 
 ### Images and Performance
 

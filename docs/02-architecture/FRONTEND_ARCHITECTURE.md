@@ -25,10 +25,10 @@ nosnorte/
 ├── app/                    # Next.js App Router
 │   ├── layout.tsx          # Minimal root layout
 │   ├── [locale]/           # Locale-prefixed routes (pt, en, es, fr)
-│   │   ├── layout.tsx      # Locale layout (Navbar, Footer, providers)
+│   │   ├── layout.tsx      # Locale layout (Navbar, Footer, WhatsAppFloat, BackToTop, providers)
 │   │   ├── page.tsx        # Home
 │   │   ├── ambientes/      # Ambientes (+ [slug] detail; slug = numeric id)
-│   │   ├── produtos/       # Produtos
+│   │   ├── oportunidades/  # Oportunidades (former Produtos)
 │   │   ├── showroom/       # Showroom
 │   │   ├── historia/       # História
 │   │   ├── contactos/      # Contactos
@@ -59,9 +59,9 @@ Contains Next.js routing, layouts, and page-level components. Follows the App Ro
 ### `components/`
 Reusable React components organized by category:
 - **ui**: Low-level, reusable interface elements (`Button`, `IconButton`, `TextLink`, `Carousel`, `Modal`, `PageHero`, `Reveal`, `Skeleton`)
-- **layout**: Structural components used across pages (`Navbar`, `Footer`, `BackToTop`, `Container`, `PageContainer`)
+- **layout**: Structural components used across pages (`Navbar`, `Footer`, `WhatsAppFloat`, `BackToTop`, `Container`, `PageContainer`)
 - **forms**: Form-related components and input wrappers
-- **features**: Domain-specific, feature-focused components (`HeroCarousel`, `ProductsCatalog`, `ProductCard`, `ProductCardSkeleton`, `ProductInquiryModal`, `ProductOptionsModal`, `ShowroomGallery`, Ambientes intro/gallery/detail)
+- **features**: Domain-specific, feature-focused components (`HeroCarousel`, `ProductsCatalog`, `ProductCard`, `ProductCardSkeleton`, `ProductInquiryModal`, `ProductOptionsModal`, `ShowroomGallery`, Ambientes intro/gallery/detail, History, Contact)
 
 ### `context/`
 React Context providers for global state (authentication, theme, user preferences). Each context encapsulates state and related logic.
@@ -146,14 +146,16 @@ Dark mode is not enabled by default. Add `@media (prefers-color-scheme: dark)` v
 
 ## Metadata and SEO
 
-Default metadata is defined in `app/layout.tsx`.
+Default metadata is defined in `app/[locale]/layout.tsx` via `generateMetadata` and the `metadata` message namespace.
 
 - **Title**: `Nós-Norte - Materiais de Construção` (page template: `%s | Nós-Norte`)
-- **Still TBD**: `description`, `metadataBase`, `openGraph`, and `twitter`
+- **Description**: set from `metadata.site_description`
+- **Favicon**: `public/favicon-16x16.png` and `public/favicon-32x32.png` (referenced in locale layout `icons`)
+- **Still TBD**: `metadataBase`, `openGraph`, and `twitter`
 
 Page-level metadata can override defaults using the `metadata` export or `generateMetadata` in individual route files.
 
-No favicon is included. Add `app/favicon.ico` or `app/icon.png` per project.
+The root `app/layout.tsx` only passes children through (locale layout owns `<html>` / `<body>`).
 
 ## Performance
 

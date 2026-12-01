@@ -4,9 +4,7 @@ export type HeroSlide = {
   id: string;
   image: string;
   href: string;
-  eyebrow: string;
   title: string;
-  description: string;
   cta: string;
 };
 

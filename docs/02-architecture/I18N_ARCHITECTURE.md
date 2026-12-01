@@ -8,10 +8,10 @@ The site supports four locales: `pt` (default), `en`, `es`, and `fr`.
 
 Every public URL includes a locale prefix:
 
-- `/pt/produtos`
-- `/en/produtos`
-- `/es/produtos`
-- `/fr/produtos`
+- `/pt/oportunidades`
+- `/en/oportunidades`
+- `/es/oportunidades`
+- `/fr/oportunidades`
 
 Route slugs stay in Portuguese across all locales. Only UI copy is translated.
 

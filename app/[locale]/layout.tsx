@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { BackToTop } from "@/components/layout/BackToTop/BackToTop";
 import { Footer } from "@/components/layout/Footer/Footer";
 import { Navbar } from "@/components/layout/Navbar/Navbar";
+import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat/WhatsAppFloat";
 import { routing } from "@/i18n/routing";
 import { resolveLocale, type LocalePageProps } from "@/types/i18n";
 import "../globals.css";
@@ -66,6 +67,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           <Navbar />
           <div className="flex-1">{children}</div>
           <Footer />
+          <WhatsAppFloat />
           <BackToTop />
         </NextIntlClientProvider>
       </body>

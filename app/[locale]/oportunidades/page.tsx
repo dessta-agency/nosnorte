@@ -10,10 +10,10 @@ export async function generateMetadata({
 }: LocalePageProps): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const t = await getTranslations({ locale, namespace: "metadata" });
-  return { title: t("produtos") };
+  return { title: t("oportunidades") };
 }
 
-export default async function ProdutosPage({ params }: LocalePageProps) {
+export default async function OportunidadesPage({ params }: LocalePageProps) {
   const locale = await resolveLocale(params);
   setRequestLocale(locale);
 

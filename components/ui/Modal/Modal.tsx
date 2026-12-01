@@ -5,6 +5,7 @@ import {
   useId,
   useRef,
   useState,
+  useSyncExternalStore,
   type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
@@ -28,6 +29,20 @@ const FOCUSABLE_SELECTOR =
 
 const MODAL_EXIT_MS = 220;
 
+function subscribeReducedMotion(onStoreChange: () => void) {
+  const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mediaQuery.addEventListener("change", onStoreChange);
+  return () => mediaQuery.removeEventListener("change", onStoreChange);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function getReducedMotionServerSnapshot() {
+  return false;
+}
+
 export function Modal({
   isOpen,
   onClose,
@@ -44,17 +59,19 @@ export function Modal({
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const [isMounted, setIsMounted] = useState(isOpen);
   const [isVisible, setIsVisible] = useState(false);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot,
+  );
 
-  useEffect(() => {
-    setPrefersReducedMotion(
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    );
-  }, []);
+  // Mount as soon as open is requested (React-recommended adjust-during-render).
+  if (isOpen && !isMounted) {
+    setIsMounted(true);
+  }
 
   useEffect(() => {
     if (isOpen) {
-      setIsMounted(true);
       const frame = requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           setIsVisible(true);
@@ -63,12 +80,17 @@ export function Modal({
       return () => cancelAnimationFrame(frame);
     }
 
-    setIsVisible(false);
+    const hideFrame = requestAnimationFrame(() => {
+      setIsVisible(false);
+    });
     const exitMs = prefersReducedMotion ? 0 : MODAL_EXIT_MS;
     const timeout = window.setTimeout(() => {
       setIsMounted(false);
     }, exitMs);
-    return () => window.clearTimeout(timeout);
+    return () => {
+      cancelAnimationFrame(hideFrame);
+      window.clearTimeout(timeout);
+    };
   }, [isOpen, prefersReducedMotion]);
 
   useEffect(() => {

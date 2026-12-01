@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Modal } from "@/components/ui/Modal/Modal";
 import type { Product } from "@/types/product";
@@ -31,17 +31,20 @@ export function ProductOptionsModal({
   const t = useTranslations("products");
   const imageSrc = product.thumbnail || product.images[0] || "";
   const colorOptions = product.colorOptions ?? [];
+  const defaultColorId = product.colorOptions?.[0]?.id ?? "";
   const [quantity, setQuantity] = useState(1);
-  const [selectedColorId, setSelectedColorId] = useState(
-    () => product.colorOptions?.[0]?.id ?? ""
-  );
+  const [selectedColorId, setSelectedColorId] = useState(defaultColorId);
+  const [wasOpen, setWasOpen] = useState(isOpen);
   const quantityId = useId();
 
-  useEffect(() => {
-    if (!isOpen) return;
-    setQuantity(1);
-    setSelectedColorId(product.colorOptions?.[0]?.id ?? "");
-  }, [isOpen, product.colorOptions]);
+  // Reset when the dialog opens (React-recommended adjust-during-render).
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
+    if (isOpen) {
+      setQuantity(1);
+      setSelectedColorId(defaultColorId);
+    }
+  }
 
   const selectedColor = colorOptions.find(
     (option) => option.id === selectedColorId

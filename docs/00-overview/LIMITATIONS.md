@@ -8,9 +8,18 @@ Known limitations and consciously accepted trade-offs.
 - Card fields such as reference, availability, “more options”, price-on-request, SKU, unit, and color options are enriched locally for UI purposes; they are not authoritative business data.
 - Construction-oriented checkbox filters (warranty, finish, color, width, material, size, etc.) are simulated client-side via deterministic `filterAttributes` on each product (`constants/product-filters.ts`). Not every product has every attribute; each filter option is still assigned to enough products for non-empty results. Category, brand, and price still use DummyJSON fields. This is temporary until a real catalog API provides those attributes.
 
-## Product information request
+## Product quote request
 
-- The product inquiry form (name, email, optional message) only shows temporary UI success/error feedback. There is no email send or backend submission yet. The selected product is available in the client for a future “Information about product X” message.
+- The quote form (name, email, phone, quantity/measurements, required message; optional locality and attachments) only shows temporary UI success/error feedback. There is no email send or backend submission yet. The client builds a payload that identifies the article and targets `geral@nosnorte.com` for a future email integration.
+
+## Contact form
+
+- The Contacts page form (name, email, message) only shows temporary UI success/error feedback. There is no email send or backend submission yet.
+
+## Instagram feed
+
+- The company Instagram profile is linked from the footer and social constants only.
+- Embedding the latest posts via Instagram Graph API is planned, not implemented. See [Instagram Feed Plan](INSTAGRAM_FEED_PLAN.md).
 
 ## Status badge color for “on order”
 

@@ -1,44 +1,94 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type KeyboardEvent, type MouseEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+} from "react";
 import { useTranslations } from "next-intl";
 import { ProductInquiryModal } from "@/components/features/ProductInquiryModal/ProductInquiryModal";
 import { ProductOptionsModal } from "@/components/features/ProductOptionsModal/ProductOptionsModal";
-import {
-  MEDIA_HOVER_CARD,
-  MEDIA_HOVER_MEDIA,
-  SURFACE_CARD,
-} from "@/constants/layout";
+import { Button } from "@/components/ui/Button/Button";
+import { MEDIA_HOVER_MEDIA, SURFACE_CARD } from "@/constants/layout";
 import type { Product } from "@/types/product";
 
 type ProductCardProps = {
   product: Product;
 };
 
-function formatPrice(price: number) {
-  return new Intl.NumberFormat("pt-PT", {
-    style: "currency",
-    currency: "EUR",
-  }).format(price);
+function formatOptionLabel(value: string) {
+  return value
+    .replace(/-/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+function buildCharacteristics(product: Product) {
+  const parts = [
+    product.brand?.trim(),
+    product.category ? formatOptionLabel(product.category) : undefined,
+    product.additionalOptions?.trim(),
+  ].filter((part): part is string => Boolean(part));
+
+  return parts.join(" · ");
+}
+
+function ProductDescription({ text }: { text: string }) {
+  const textRef = useRef<HTMLParagraphElement>(null);
+  const [isTruncated, setIsTruncated] = useState(false);
+
+  useEffect(() => {
+    const element = textRef.current;
+    if (!element) return;
+
+    function updateTruncation() {
+      if (!textRef.current) return;
+      setIsTruncated(
+        textRef.current.scrollHeight > textRef.current.clientHeight + 1
+      );
+    }
+
+    updateTruncation();
+
+    const observer = new ResizeObserver(updateTruncation);
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [text]);
+
+  return (
+    <div className="group/description relative">
+      <p
+        ref={textRef}
+        className="min-h-[4.875rem] line-clamp-4 font-sans text-[0.75rem] leading-relaxed text-secondary"
+      >
+        {text}
+      </p>
+      {isTruncated ? (
+        <div
+          role="tooltip"
+          className="pointer-events-none absolute top-full left-1/2 z-50 mt-2 hidden w-max max-w-[min(18rem,70vw)] -translate-x-1/2 rounded-lg border border-border bg-background px-3 py-2 text-left font-sans text-xs leading-relaxed text-foreground shadow-md group-hover/description:block"
+        >
+          {text}
+        </div>
+      ) : null}
+    </div>
+  );
 }
 
 export function ProductCard({ product }: ProductCardProps) {
   const t = useTranslations("products");
   const imageSrc = product.thumbnail || product.images[0] || "";
   const hasMoreOptions = Boolean(product.additionalOptions);
+  const characteristics = buildCharacteristics(product);
   const [isOptionsOpen, setIsOptionsOpen] = useState(false);
   const [isInquiryOpen, setIsInquiryOpen] = useState(false);
 
   function openInquiry() {
     setIsInquiryOpen(true);
-  }
-
-  function handleInquiryKeyDown(event: KeyboardEvent<HTMLElement>) {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openInquiry();
-    }
   }
 
   function handleViewOptions(event: MouseEvent<HTMLButtonElement>) {
@@ -54,16 +104,9 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <>
       <article
-        className={`flex h-full flex-col ${SURFACE_CARD} p-4 shadow-sm ${MEDIA_HOVER_CARD}`}
+        className={`group relative z-0 flex h-full flex-col ${SURFACE_CARD} p-4 shadow-sm transition-shadow duration-300 hover:z-40 hover:shadow-md has-[:focus-visible]:z-40`}
       >
-        <div
-          role="button"
-          tabIndex={0}
-          onClick={openInquiry}
-          onKeyDown={handleInquiryKeyDown}
-          aria-label={t("inquiry_open_label", { product: product.title })}
-          className="flex min-h-0 flex-1 cursor-pointer flex-col gap-3 text-left"
-        >
+        <div className="flex min-h-0 flex-1 flex-col gap-3">
           <div className="relative aspect-square overflow-hidden rounded-xl bg-gray-light/30">
             {imageSrc ? (
               <Image
@@ -81,53 +124,30 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
 
           <div className="flex flex-1 flex-col gap-2">
-            {product.brand ? (
-              <p className="font-sans text-[0.7rem] font-semibold uppercase tracking-wide text-primary">
-                {product.brand}
-              </p>
-            ) : null}
-
             <h3 className="line-clamp-2 font-sans text-sm font-semibold leading-tight text-foreground">
               {product.title}
             </h3>
 
+            {product.description ? (
+              <ProductDescription text={product.description} />
+            ) : null}
+
             {product.reference ? (
               <p className="font-sans text-[0.65rem] text-muted">
-                {t("reference")}: {product.reference}
+                <span className="font-semibold text-foreground">
+                  {t("reference")}:
+                </span>{" "}
+                {product.reference}
               </p>
             ) : null}
 
-            {hasMoreOptions ? (
-              <div className="mt-1 flex w-full items-center gap-2.5 rounded-lg border border-border/70 bg-gray-light/50 px-3 py-2.5">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  className="h-5 w-5 shrink-0 text-muted"
-                  aria-hidden
-                >
-                  <circle
-                    cx="7.5"
-                    cy="10"
-                    r="4.25"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                  />
-                  <circle
-                    cx="12.5"
-                    cy="10"
-                    r="4.25"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                  />
-                </svg>
-                <span className="min-w-0 flex-1 font-sans text-[0.7rem] leading-tight">
-                  <span className="font-semibold text-foreground">
-                    {t("more_options")}:
-                  </span>{" "}
-                  <span className="text-muted">{product.additionalOptions}</span>
-                </span>
-              </div>
+            {characteristics ? (
+              <p className="font-sans text-[0.7rem] leading-snug text-secondary">
+                <span className="font-semibold text-foreground">
+                  {t("characteristics")}:
+                </span>{" "}
+                {characteristics}
+              </p>
             ) : null}
 
             {product.availabilityStatus === "on_order" ? (
@@ -137,7 +157,7 @@ export function ProductCard({ product }: ProductCardProps) {
                   aria-hidden
                 />
                 <span className="font-sans text-[0.65rem] font-semibold text-[#AD7225]">
-                  {t("on_order")}
+                  {t("condition")}: {t("on_order")}
                 </span>
               </div>
             ) : product.availabilityStatus === "in_stock" ? (
@@ -147,32 +167,25 @@ export function ProductCard({ product }: ProductCardProps) {
                   aria-hidden
                 />
                 <span className="font-sans text-[0.65rem] font-semibold text-success">
-                  {t("in_stock")}
+                  {t("condition")}: {t("in_stock")}
                 </span>
               </div>
             ) : null}
           </div>
-
-          <div className="mt-auto flex flex-col gap-1 border-t border-border/40 pt-3">
-            <p
-              className={`font-sans font-bold text-foreground ${
-                product.priceOnRequest ? "text-base" : "text-lg"
-              }`}
-            >
-              {product.priceOnRequest
-                ? t("price_on_request")
-                : formatPrice(product.price)}
-            </p>
-            {product.priceOnRequest ? (
-              <p className="font-sans text-[0.7rem] leading-snug text-muted">
-                {t("request_quote")}
-              </p>
-            ) : null}
-          </div>
         </div>
 
-        {hasMoreOptions ? (
-          <div className="mt-3">
+        <div className="mt-3 flex flex-col gap-2">
+          <Button
+            type="button"
+            variant="primary"
+            className="w-full px-3 py-2.5 text-[0.75rem] md:px-3 md:py-2.5"
+            onClick={openInquiry}
+            aria-label={t("inquiry_open_label", { product: product.title })}
+          >
+            {t("request_quote_button")}
+          </Button>
+
+          {hasMoreOptions ? (
             <button
               type="button"
               onClick={handleViewOptions}
@@ -187,8 +200,8 @@ export function ProductCard({ product }: ProductCardProps) {
                 className="shrink-0"
               />
             </button>
-          </div>
-        ) : null}
+          ) : null}
+        </div>
       </article>
 
       {hasMoreOptions ? (

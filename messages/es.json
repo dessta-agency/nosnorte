@@ -10,13 +10,14 @@
     "open_menu": "Abrir menú",
     "close_menu": "Cerrar menú",
     "home_aria_label": "Nós-Norte — Inicio",
-    "back_to_top": "Volver arriba"
+    "back_to_top": "Volver arriba",
+    "whatsapp": "Contactar por WhatsApp"
   },
 
   "navigation": {
     "home": "Inicio",
     "ambientes": "Ambientes",
-    "produtos": "Productos",
+    "oportunidades": "Oportunidades",
     "showroom": "Showroom",
     "historia": "Historia",
     "contactos": "Contactos"
@@ -47,7 +48,7 @@
     "site_title_template": "%s | Nós-Norte",
     "site_description": "Nós-Norte — Materiales de Construcción",
     "ambientes": "Ambientes",
-    "produtos": "Productos",
+    "oportunidades": "Oportunidades",
     "showroom": "Showroom",
     "historia": "Historia",
     "contactos": "Contactos",
@@ -386,24 +387,32 @@
     "next_page": "Siguiente",
     "page": "Página",
     "view_options": "Ver opciones",
-    "request_info": "Pedir información",
-    "inquiry_open_label": "Pedir información sobre {product}",
-    "inquiry_title": "Pedir información",
-    "inquiry_description": "Complete sus datos para recibir información sobre {product}.",
+    "request_info": "Pedir presupuesto",
+    "request_quote_button": "Pedir presupuesto",
+    "inquiry_open_label": "Pedir presupuesto para {product}",
+    "inquiry_title": "Pedir presupuesto",
+    "inquiry_description": "Complete sus datos para pedir presupuesto de {product}.",
+    "inquiry_product_label": "Artículo",
     "inquiry_name_label": "Nombre",
     "inquiry_email_label": "Email",
+    "inquiry_phone_label": "Teléfono móvil",
+    "inquiry_quantity_label": "Cantidad o medidas",
+    "inquiry_locality_label": "Localidad",
+    "inquiry_attachments_label": "Adjuntar fotografías o planos",
     "inquiry_message_label": "Mensaje",
     "inquiry_optional": "opcional",
     "inquiry_submit": "Enviar solicitud",
     "inquiry_submitting": "Enviando…",
-    "inquiry_success": "Solicitud enviada con éxito. Nos pondremos en contacto pronto.",
+    "inquiry_success": "Solicitud enviada con éxito a {email}. Nos pondremos en contacto pronto.",
     "inquiry_error": "No se pudo enviar la solicitud. Inténtelo de nuevo.",
     "inquiry_required": "Campo obligatorio",
     "inquiry_invalid_email": "Email no válido",
     "options_modal_title": "Opciones del Producto",
     "options_modal_description": "Descripción",
     "close": "Cerrar",
-    "reference": "Ref",
+    "reference": "Referencia",
+    "characteristics": "Características",
+    "condition": "Condición",
     "more_options": "Más Opciones",
     "on_order": "Por encargo",
     "in_stock": "En stock",
@@ -551,24 +560,16 @@
     }
   },
   "hero": {
+    "title": "Vea en vivo los materiales de su próxima casa.",
     "slides": {
       "1": {
-        "eyebrow": "SOLUCIONES PARA CASA",
-        "title": "Materiales que transforman espacios",
-        "description": "Soluciones completas para construcción, renovación y decoración",
-        "cta": "Explorar productos"
+        "cta": "Conocer el showroom"
       },
       "2": {
-        "eyebrow": "AMBIENTES DE EXCELENCIA",
-        "title": "Inspírese con nuestros materiales",
-        "description": "Calidad y diseño que marcan la diferencia en cada proyecto",
-        "cta": "Ver baños"
+        "cta": "Cómo llegar"
       },
       "3": {
-        "eyebrow": "VISÍTENOS",
-        "title": "Conozca nuestro showroom",
-        "description": "Toda nuestra gama de productos y servicios a su disposición",
-        "cta": "Programar visita"
+        "cta": "Pedir presupuesto"
       }
     }
   },
@@ -576,6 +577,9 @@
     "hero": {
       "title": "Póngase en contacto",
       "subtitle": "Estamos aquí para ayudarle con su proyecto"
+    },
+    "visit_incentive": {
+      "message": "Traiga las medidas, fotografías o el plano. Le ayudamos a comparar materiales y a preparar las elecciones para su proyecto."
     },
     "form": {
       "title": "Envíenos un mensaje",
@@ -649,28 +653,57 @@
     },
     "timeline": {
       "title": "Construyendo con usted",
-      "description": "Construyendo con usted desde 1989. En una primera fase junto a la carretera nacional 14 en la parroquia de Arnoso Santa Maria. Más tarde, en 1995, el traslado a instalaciones mayores en la parroquia vecina de Tebosa. En 2004 el Showroom y el Almacén duplicaron su área para satisfacer mejor las necesidades de nuestros clientes. Con la certificación y el estatuto de PME Líder desde 2009, la empresa apuesta constantemente por la formación de sus recursos humanos.",
+      "description": "Construyendo con usted desde 1989 — de Arnoso Santa Maria a Tebosa, con un crecimiento continuo del showroom, del almacén y de la presencia internacional.",
       "milestones": {
         "1989": {
           "year": "1989",
           "title": "Fundación",
-          "description": "Inicio de la actividad en Tebosa, Braga."
+          "description": "Fundación en Arnoso Santa Maria."
         },
         "1995": {
           "year": "1995",
-          "title": "Crecimiento",
-          "description": "Traslado a nuevas instalaciones."
+          "title": "Mudanza a Tebosa",
+          "description": "Mudanza a Tebosa, con la primera fase del showroom y almacén."
         },
         "2004": {
           "year": "2004",
-          "title": "Expansión",
-          "description": "Mudanza al espacio actual, con showroom ampliado."
+          "title": "Ampliación",
+          "description": "Ampliación y reformulación del showroom y almacén."
         },
-        "2009": {
+        "2009_angola": {
           "year": "2009",
-          "title": "Reconocimiento",
-          "description": "Distinción PME Líder e inicio de la internacionalización."
+          "title": "Internacionalización",
+          "description": "Internacionalización, con presencia en Angola."
+        },
+        "2009_pme": {
+          "year": "2009",
+          "title": "PME Líder",
+          "description": "Obtención del primer estatuto PME Líder, renovado sucesivamente."
+        },
+        "2014": {
+          "year": "2014",
+          "title": "25 Años",
+          "description": "Celebración de 25 años de actividad."
+        },
+        "2024": {
+          "year": "2024",
+          "title": "Nueva ampliación",
+          "description": "Ampliación del almacén y muelle de descarga."
         }
+      }
+    },
+    "methodology": {
+      "eyebrow": "Nós-Norte",
+      "title": "Metodología de trabajo",
+      "description": "Como complemento a la historia de la empresa, acompañamos a cada cliente con un proceso claro y cercano.",
+      "steps": {
+        "reception": "Recepción del cliente",
+        "needs": "Identificación de necesidades y deseos",
+        "priorities": "Definición de prioridades",
+        "advice": "Asesoramiento en la selección de materiales y configuraciones",
+        "site_visit": "Visita a la obra, cuando sea necesario",
+        "delivery": "Entrega",
+        "after_sales": "Acompañamiento posventa"
       }
     },
     "internationalization": {
@@ -678,6 +711,8 @@
       "description": "Corría el año 2009 cuando Nós-Norte concretó una de las metas estratégicas definidas por la administración: la internacionalización. Con dos tiendas en la ciudad de Huambo en Angola, la empresa comercializa materiales de construcción de alto nivel y produce mobiliario a medida."
     },
     "gallery": {
+      "people_alt": "Equipo de Nós-Norte",
+      "people_caption": "Las personas detrás de Nós-Norte",
       "projects_title": "Nuestras instalaciones",
       "projects_caption": "Instalaciones",
       "international_title": "Presencia en Angola",

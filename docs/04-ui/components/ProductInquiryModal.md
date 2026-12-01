@@ -2,23 +2,25 @@
 
 ## Responsibility
 
-Dialog for requesting product information: name, email, and optional message fields, validation, and temporary submit feedback until email integration exists.
+Dialog for requesting a product quote: required contact and project fields, optional locality and attachments, with temporary submit feedback until email integration exists.
 
 ## When to use
 
-Opened from `ProductCard` when the visitor clicks the product card, or from `ProductOptionsModal` via the “Request information” link.
+Opened from `ProductCard` via “Request a quote”, or from `ProductOptionsModal` via the quote link.
 
 ## Props
 
-- `product`: product used for display copy and future email context.
+- `product`: product used for display copy and automatic article identification.
 - `isOpen` / `onClose`: dialog visibility control.
 
 ## Behaviour
 
-- Validates required name and email (email format). Message is optional.
-- Submit is UI-only (simulated delay); no backend or email yet.
+- Automatically identifies the article (title + reference) in the dialog.
+- Required fields: name, email, mobile phone, quantity or measurements, message.
+- Optional fields: locality, single photo/plan attachment (image or PDF).
+- Validates required fields and email format.
+- Submit is UI-only (simulated delay); payload is prepared for `geral@nosnorte.com` (`COMPANY_CONTACT.email`) until backend email send exists.
 - Form state resets each time the dialog opens.
-- Shows the product name in the description.
 
 ## Notes
 

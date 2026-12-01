@@ -37,7 +37,7 @@
 
 - Use `next/image` for content images; store static assets in `public/` and always provide `alt` text and dimensions. Above-the-fold heroes (`PageHero`, first `HeroCarousel` slide, Ambientes detail cover) must use `priority` so they are not lazy-loaded.
 
-- Customize metadata in `app/layout.tsx` per project; no favicon is included by default — add `app/favicon.ico` or `app/icon.png` when needed.
+- Customize site metadata in `app/[locale]/layout.tsx` (`generateMetadata` + `messages/*/metadata`). Favicons live under `public/` and are wired via the layout `icons` field. `metadataBase`, Open Graph, and Twitter cards remain TBD until set deliberately.
 
 - Keep static assets in `public/`.
 

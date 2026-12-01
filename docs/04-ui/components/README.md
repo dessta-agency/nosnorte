@@ -10,6 +10,7 @@ Index of documented UI components.
 - [Navbar](Navbar.md) — global top navigation
 - [Footer](Footer.md) — global site footer
 - [BackToTop](BackToTop.md) — fixed smooth scroll-to-top control
+- [WhatsAppFloat](WhatsAppFloat.md) — fixed site-wide WhatsApp shortcut
 
 ## UI
 

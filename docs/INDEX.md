@@ -8,6 +8,7 @@ Main documentation map and entry point for humans and AI.
 - [How It Works](00-overview/HOW_IT_WORKS.md) — functional behavior description
 - [AI Brief](00-overview/AI_BRIEF.md) — AI assistant instructions and constraints
 - [Limitations](00-overview/LIMITATIONS.md) — known limitations and trade-offs
+- [Instagram Feed Plan](00-overview/INSTAGRAM_FEED_PLAN.md) — planned Instagram Graph API integration (latest 3 posts)
 
 ## Setup & Development
 

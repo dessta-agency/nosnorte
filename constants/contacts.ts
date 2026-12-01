@@ -9,7 +9,9 @@ export const COMPANY_CONTACT = {
   },
   whatsapp: {
     display: "917 973 830",
-    url: "https://wa.me/351917973830",
+    url: `https://api.whatsapp.com/send/?phone=351917973830&text=${encodeURIComponent(
+      "Olá. Gostaria de obter ajuda.",
+    )}&type=phone_number&app_absent=0`,
   },
   address: {
     line1: "Rua de Feixe Nº 6",

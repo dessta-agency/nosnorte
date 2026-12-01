@@ -10,13 +10,14 @@
     "open_menu": "Open menu",
     "close_menu": "Close menu",
     "home_aria_label": "Nós-Norte — Home",
-    "back_to_top": "Back to top"
+    "back_to_top": "Back to top",
+    "whatsapp": "Contact via WhatsApp"
   },
 
   "navigation": {
     "home": "Home",
     "ambientes": "Spaces",
-    "produtos": "Products",
+    "oportunidades": "Opportunities",
     "showroom": "Showroom",
     "historia": "History",
     "contactos": "Contacts"
@@ -47,7 +48,7 @@
     "site_title_template": "%s | Nós-Norte",
     "site_description": "Nós-Norte — Building Materials",
     "ambientes": "Spaces",
-    "produtos": "Products",
+    "oportunidades": "Opportunities",
     "showroom": "Showroom",
     "historia": "History",
     "contactos": "Contacts",
@@ -386,24 +387,32 @@
     "next_page": "Next",
     "page": "Page",
     "view_options": "View options",
-    "request_info": "Request information",
-    "inquiry_open_label": "Request information about {product}",
-    "inquiry_title": "Request information",
-    "inquiry_description": "Enter your details to receive information about {product}.",
+    "request_info": "Request a quote",
+    "request_quote_button": "Request a quote",
+    "inquiry_open_label": "Request a quote for {product}",
+    "inquiry_title": "Request a quote",
+    "inquiry_description": "Enter your details to request a quote for {product}.",
+    "inquiry_product_label": "Item",
     "inquiry_name_label": "Name",
     "inquiry_email_label": "Email",
+    "inquiry_phone_label": "Mobile phone",
+    "inquiry_quantity_label": "Quantity or measurements",
+    "inquiry_locality_label": "Locality",
+    "inquiry_attachments_label": "Attach photos or plans",
     "inquiry_message_label": "Message",
     "inquiry_optional": "optional",
     "inquiry_submit": "Send request",
     "inquiry_submitting": "Sending…",
-    "inquiry_success": "Request sent successfully. We will get back to you shortly.",
+    "inquiry_success": "Request sent successfully to {email}. We will get back to you shortly.",
     "inquiry_error": "Could not send the request. Please try again.",
     "inquiry_required": "Required field",
     "inquiry_invalid_email": "Invalid email",
     "options_modal_title": "Product Options",
     "options_modal_description": "Description",
     "close": "Close",
-    "reference": "Ref",
+    "reference": "Reference",
+    "characteristics": "Characteristics",
+    "condition": "Condition",
     "more_options": "More Options",
     "on_order": "On order",
     "in_stock": "In stock",
@@ -551,24 +560,16 @@
     }
   },
   "hero": {
+    "title": "See the materials for your next home in person.",
     "slides": {
       "1": {
-        "eyebrow": "HOME SOLUTIONS",
-        "title": "Materials that transform spaces",
-        "description": "Complete solutions for construction, renovation and decoration",
-        "cta": "Explore products"
+        "cta": "Discover the showroom"
       },
       "2": {
-        "eyebrow": "EXCELLENCE SPACES",
-        "title": "Get inspired by our materials",
-        "description": "Quality and design that make a difference in every project",
-        "cta": "View bathrooms"
+        "cta": "How to get here"
       },
       "3": {
-        "eyebrow": "VISIT US",
-        "title": "Discover our showroom",
-        "description": "Our full range of products and services at your disposal",
-        "cta": "Schedule visit"
+        "cta": "Request a quote"
       }
     }
   },
@@ -576,6 +577,9 @@
     "hero": {
       "title": "Get in touch",
       "subtitle": "We are here to help with your project"
+    },
+    "visit_incentive": {
+      "message": "Bring your measurements, photos or floor plan. We help compare materials and prepare the choices for your project."
     },
     "form": {
       "title": "Send us a message",
@@ -649,28 +653,57 @@
     },
     "timeline": {
       "title": "Building with you",
-      "description": "Building with you since 1989. First based along national road 14 in the parish of Arnoso Santa Maria. Later, in 1995, a move to larger facilities in the neighbouring parish of Tebosa. In 2004 the Showroom and Warehouse doubled in area to better meet our customers' needs. With SME Leader certification and status since 2009, the company continually invests in training its people.",
+      "description": "Building with you since 1989 — from Arnoso Santa Maria to Tebosa, with continuous growth of the showroom, warehouse and international presence.",
       "milestones": {
         "1989": {
           "year": "1989",
           "title": "Foundation",
-          "description": "Start of operations in Tebosa, Braga."
+          "description": "Founded in Arnoso Santa Maria."
         },
         "1995": {
           "year": "1995",
-          "title": "Growth",
-          "description": "Move to new facilities."
+          "title": "Move to Tebosa",
+          "description": "Move to Tebosa, with the first phase of the showroom and warehouse."
         },
         "2004": {
           "year": "2004",
           "title": "Expansion",
-          "description": "Move to the current site, with a larger showroom."
+          "description": "Expansion and redesign of the showroom and warehouse."
         },
-        "2009": {
+        "2009_angola": {
           "year": "2009",
-          "title": "Recognition",
-          "description": "SME Leader award and start of internationalisation."
+          "title": "Internationalisation",
+          "description": "Internationalisation, with a presence in Angola."
+        },
+        "2009_pme": {
+          "year": "2009",
+          "title": "SME Leader",
+          "description": "First SME Leader status awarded, successively renewed."
+        },
+        "2014": {
+          "year": "2014",
+          "title": "25 Years",
+          "description": "Celebration of 25 years in business."
+        },
+        "2024": {
+          "year": "2024",
+          "title": "Further expansion",
+          "description": "Warehouse and unloading dock expansion."
         }
+      }
+    },
+    "methodology": {
+      "eyebrow": "Nós-Norte",
+      "title": "Working methodology",
+      "description": "In addition to our company history, we support every customer with a clear and close process.",
+      "steps": {
+        "reception": "Customer reception",
+        "needs": "Identifying needs and wishes",
+        "priorities": "Setting priorities",
+        "advice": "Advice on material and configuration selection",
+        "site_visit": "Site visit, when needed",
+        "delivery": "Delivery",
+        "after_sales": "After-sales follow-up"
       }
     },
     "internationalization": {
@@ -678,6 +711,8 @@
       "description": "It was 2009 when Nós-Norte achieved one of the strategic goals set by management: internationalisation. With two stores in the city of Huambo in Angola, the company sells high-end construction materials and produces custom furniture."
     },
     "gallery": {
+      "people_alt": "Nós-Norte team",
+      "people_caption": "The people behind Nós-Norte",
       "projects_title": "Our facilities",
       "projects_caption": "Facilities",
       "international_title": "Presence in Angola",
